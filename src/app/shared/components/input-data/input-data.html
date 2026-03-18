@@ -1,0 +1,30 @@
+<div class="form-group">
+  @if (label) {
+    <label [for]="inputId" class="form-label">
+      {{ label }}
+      @if (required) {
+        <span class="text-danger">*</span>
+      }
+    </label>
+  }
+
+  <input
+    [id]="inputId"
+    [type]="type"
+    [placeholder]="placeholder"
+    [disabled]="disabled"
+    [class]="inputClass"
+    [ngClass]="{ 'is-invalid': error }"
+    [(ngModel)]="value"
+    (input)="onInputChange($event)"
+    (blur)="onTouched()"
+  />
+
+  @if (error) {
+    <div class="invalid-feedback">{{ error }}</div>
+  }
+
+  @if (hint && !error) {
+    <small class="form-text text-muted">{{ hint }}</small>
+  }
+</div>

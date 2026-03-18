@@ -1,0 +1,30 @@
+.product-list-container {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  
+  h1 {
+    margin: 0;
+    font-size: 1.75rem;
+    color: #111827;
+  }
+  
+  p {
+    margin: 0.25rem 0 0;
+    color: #6b7280;
+  }
+}
+
+.filters {
+  margin-bottom: 1.5rem;
+}
+
+.search-wrapper {
+  max-width: 400px;
+}

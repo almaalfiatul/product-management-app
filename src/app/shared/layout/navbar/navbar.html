@@ -1,0 +1,24 @@
+<header class="navbar">
+  <div class="navbar-left">
+    <h1 class="page-title">Dashboard</h1>
+  </div>
+  
+  <div class="navbar-right">
+    <button class="notification-btn">
+      🔔
+      <span class="badge">3</span>
+    </button>
+    
+    <div class="user-menu">
+      <img 
+        [src]="authService.currentUser()?.image || '[via.placeholder.com](https://via.placeholder.com/40)'" 
+        alt="User avatar"
+        class="user-avatar"
+      />
+      <div class="user-info">
+        <span class="user-name">{{ authService.userFullName() }}</span>
+        <span class="user-role">Administrator</span>
+      </div>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,101 @@
+<div class="table-container">
+  @if (loading) {
+    <div class="table-loading">
+      <app-loading-spinner></app-loading-spinner>
+    </div>
+  }
+  
+  <table class="data-table">
+    <thead>
+      <tr>
+        @for (column of columns; track column.key) {
+          <th [style.width]="column.width">
+            {{ column.header }}
+            @if (column.sortable) {
+              <span class="sort-icon">↕</span>
+            }
+          </th>
+        }
+        @if (showActions) {
+          <th class="actions-column">Actions</th>
+        }
+      </tr>
+    </thead>
+    <tbody>
+      @if (data.length === 0 && !loading) {
+        <tr>
+          <td [attr.colspan]="columns.length + (showActions ? 1 : 0)" class="empty-state">
+            {{ emptyMessage }}
+          </td>
+        </tr>
+      }
+      @for (row of data; track trackByFn(row)) {
+        <tr (click)="onRowClick(row)">
+          @for (column of columns; track column.key) {
+            <td>
+              @if (column.template) {
+                <ng-container 
+                  *ngTemplateOutlet="column.template; context: { $implicit: row, column: column }">
+                </ng-container>
+              } @else {
+                {{ getNestedValue(row, column.key) }}
+              }
+            </td>
+          }
+          <div class="action-buttons">
+            @if (showView) {
+              <button class="icon-btn" (click)="onView(row, $event)" title="View">
+                <i class="bi bi-eye"></i>
+              </button>
+            }
+            @if (showEdit) {
+              <button class="icon-btn" (click)="onEdit(row, $event)" title="Edit">
+                <i class="bi bi-pencil"></i>
+              </button>
+            }
+            @if (showDelete) {
+              <button class="icon-btn" (click)="onDelete(row, $event)" title="Delete">
+                <i class="bi bi-trash"></i>
+              </button>
+            }
+          </div>
+        </tr>
+      }
+    </tbody>
+  </table>
+  
+  @if (showPagination && total > 0) {
+    <div class="table-pagination">
+      <div class="pagination-info">
+        Showing {{ startIndex + 1 }} - {{ endIndex }} of {{ total }} items
+      </div>
+      <div class="pagination-controls">
+        <button 
+          class="btn-page" 
+          [disabled]="currentPage === 0"
+          (click)="goToPage(currentPage - 1)"
+        >
+          ← Previous
+        </button>
+        
+        @for (page of visiblePages; track page) {
+          <button 
+            class="btn-page"
+            [class.active]="page === currentPage"
+            (click)="goToPage(page)"
+          >
+            {{ page + 1 }}
+          </button>
+        }
+        
+        <button 
+          class="btn-page" 
+          [disabled]="currentPage >= totalPages - 1"
+          (click)="goToPage(currentPage + 1)"
+        >
+          Next →
+        </button>
+      </div>
+    </div>
+  }
+</div>

@@ -1,0 +1,24 @@
+<div class="card" [class.card-hover]="hoverable">
+  @if (title || headerTemplate) {
+    <div class="card-header">
+      @if (headerTemplate) {
+        <ng-content select="[card-header]"></ng-content>
+      } @else {
+        <h3 class="card-title">{{ title }}</h3>
+        @if (subtitle) {
+          <p class="card-subtitle">{{ subtitle }}</p>
+        }
+      }
+    </div>
+  }
+  
+  <div class="card-body" [class.no-padding]="noPadding">
+    <ng-content></ng-content>
+  </div>
+  
+  @if (showFooter) {
+    <div class="card-footer">
+      <ng-content select="[card-footer]"></ng-content>
+    </div>
+  }
+</div>

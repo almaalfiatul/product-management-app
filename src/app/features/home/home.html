@@ -1,0 +1,88 @@
+<div class="home-container">
+  <div class="welcome-section">
+    <div class="welcome-content" *ngIf="authService.isAuthenticated()">
+      <h1>Welcome, {{ authService.userFullName() }}! 👋</h1>
+      <p>Here's what's happening with your products today.</p>
+    </div>
+    <img 
+      [src]="authService.currentUser()?.image" 
+      alt="User" 
+      class="welcome-avatar"
+    />
+  </div>
+
+  <div class="stats-grid">
+    <app-card [hoverable]="true">
+      <div class="stat-card">
+        <div class="stat-icon blue">📦</div>
+        <div class="stat-info">
+          <h3>Total Products</h3>
+          <p class="stat-value">1,234</p>
+          <span class="stat-change positive">+12.5% from last month</span>
+        </div>
+      </div>
+    </app-card>
+
+    <app-card [hoverable]="true">
+      <div class="stat-card">
+        <div class="stat-icon green">💰</div>
+        <div class="stat-info">
+          <h3>Total Revenue</h3>
+          <p class="stat-value">Rp. 45.000.000</p>
+          <span class="stat-change positive">+8.2% from last month</span>
+        </div>
+      </div>
+    </app-card>
+
+    <app-card [hoverable]="true">
+      <div class="stat-card">
+        <div class="stat-icon purple">📈</div>
+        <div class="stat-info">
+          <h3>Sales</h3>
+          <p class="stat-value">892</p>
+          <span class="stat-change positive">+5.3% from last month</span>
+        </div>
+      </div>
+    </app-card>
+
+    <app-card [hoverable]="true">
+      <div class="stat-card">
+        <div class="stat-icon orange">⭐</div>
+        <div class="stat-info">
+          <h3>Avg. Rating</h3>
+          <p class="stat-value">4.8</p>
+          <span class="stat-change positive">+0.2 from last month</span>
+        </div>
+      </div>
+    </app-card>
+  </div>
+
+  <div class="content-grid">
+    <app-card title="Quick Actions">
+      <div class="quick-actions">
+        <button class="action-btn">
+          <span>📊</span>
+          View Reports
+        </button>
+        <button class="action-btn">
+          <span>⚙️</span>
+          Settings
+        </button>
+      </div>
+    </app-card>
+
+    <app-card title="Recent Activity">
+      <div class="activity-list">
+        @for (activity of recentActivity; track activity.id) {
+          <div class="activity-item">
+            <span class="activity-icon">{{ activity.icon }}</span>
+            <div class="activity-info">
+              <p>{{ activity.message }}</p>
+              <span class="activity-time">{{ activity.time }}</span>
+            </div>
+          </div>
+        }
+      </div>
+    </app-card>
+  </div>
+</div>

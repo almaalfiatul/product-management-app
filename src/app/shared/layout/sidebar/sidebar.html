@@ -1,0 +1,47 @@
+<aside class="sidebar" [class.collapsed]="collapsed">
+  <div class="sidebar-header">
+    <div class="logo">
+      @if (!collapsed) {
+        <span class="logo-text">ProductHub</span>
+      } @else {
+        <span class="logo-icon">P</span>
+      }
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    @for (item of menuItems; track item.label) {
+      @if (item.route) {
+        <a 
+          [routerLink]="item.route" 
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: item.route === '/home' }"
+          class="nav-item"
+          [title]="item.label"
+        >
+          <span class="nav-icon">{{ item.icon }}</span>
+          @if (!collapsed) {
+            <span class="nav-label">{{ item.label }}</span>
+          }
+        </a>
+      } @else {
+        <button 
+          class="nav-item"
+          (click)="item.action?.()"
+          [title]="item.label"
+        >
+          <span class="nav-icon">{{ item.icon }}</span>
+          @if (!collapsed) {
+            <span class="nav-label">{{ item.label }}</span>
+          }
+        </button>
+      }
+    }
+  </nav>
+
+  <div class="sidebar-footer">
+    <button class="collapse-btn" (click)="toggleCollapse()">
+      {{ collapsed ? '→' : '←' }}
+    </button>
+  </div>
+</aside>

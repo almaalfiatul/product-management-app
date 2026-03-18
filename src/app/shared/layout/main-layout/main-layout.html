@@ -1,0 +1,14 @@
+<div class="layout">
+  <app-sidebar 
+    [collapsed]="sidebarCollapsed()"
+    (collapsedChange)="sidebarCollapsed.set($event)"
+  />
+  
+  <div class="main-wrapper" [class.sidebar-collapsed]="sidebarCollapsed()">
+    <app-navbar />
+    
+    <main class="main-content">
+      <router-outlet />
+    </main>
+  </div>
+</div>

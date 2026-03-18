@@ -1,0 +1,53 @@
+<div class="product-list-container">
+  <div class="page-header">
+    <div>
+      <h1>Products</h1>
+      <p>Manage your product inventory</p>
+    </div>
+    <app-button (buttonClick)="addProduct()">
+      ➕ Add Product
+    </app-button>
+  </div>
+
+  <app-card>
+    <!-- Search -->
+    <div class="filters">
+      <div class="search-wrapper">
+        <app-input
+          type="search"
+          placeholder="Search products..."
+          [ngModel]="searchQuery()"
+          (valueChange)="onSearch($event)"
+        />
+      </div>
+    </div>
+
+    <!-- Data Table -->
+    <app-data-table
+      [columns]="columns"
+      [data]="products()"
+      [showActions]="true"
+      [showPagination]="true"
+      [total]="totalProducts()"
+      [pageSize]="pageSize"
+      [currentPage]="currentPage()"
+      emptyMessage="No products found"
+      (view)="viewProduct($event)"
+      (edit)="editProduct($event)"
+      (delete)="confirmDelete($event)"
+      (pageChange)="onPageChange($event)"
+    ></app-data-table>
+  </app-card>
+
+  <!-- Delete Confirmation Dialog -->
+  <app-confirm-dialog
+    [isOpen]="showDeleteDialog()"
+    title="Delete Product"
+    [message]="'Are you sure you want to delete ' + (selectedProduct()?.title || 'this product') + '?'"
+    confirmText="Delete"
+    confirmVariant="danger"
+    [loading]="isDeleting()"
+    (confirm)="deleteProduct()"
+    (cancel)="showDeleteDialog.set(false)"
+  ></app-confirm-dialog>
+</div>

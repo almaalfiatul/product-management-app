@@ -1,0 +1,67 @@
+<div class="login-container">
+  <div class="login-wrapper">
+    <div class="login-branding">
+      <div class="d-flex justify-content-center align-items-center vh-100 bg-light">
+        <img src="assets/store.png" alt="ProductHub Logo" class="logo img-fluid">
+      </div>
+    </div>
+    
+    <div class="login-form-container">
+      <app-card>
+        <div class="form-header">
+          <h2>Welcome Back!</h2>
+          <p>Please sign in to your account</p>
+        </div>
+        
+        @if (errorMessage()) {
+          <div class="error-alert">
+            <span>⚠️</span>
+            {{ errorMessage() }}
+          </div>
+        }
+        
+        <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+          <app-input
+            label="Username"
+            placeholder="Enter your username"
+            formControlName="username"
+            [error]="getFieldError('username')"
+            [required]="true"
+          />
+          
+          <app-input
+            label="Password"
+            type="password"
+            placeholder="Enter your password"
+            formControlName="password"
+            [error]="getFieldError('password')"
+            [required]="true"
+          />
+          
+          <div class="form-options">
+            <label class="remember-me">
+              <input type="checkbox" formControlName="rememberMe" />
+              <span>Remember me</span>
+            </label>
+            <a href="#" class="forgot-link">Forgot password?</a>
+          </div>
+          
+          <app-button
+            type="submit"
+            [block]="true"
+            [loading]="isLoading()"
+            [disabled]="loginForm.invalid"
+            size="lg"
+          >
+            Sign In
+          </app-button>
+        </form>
+        
+        <div class="demo-credentials">
+          <p><strong>Demo Credentials:</strong></p>
+          <code>username: emilys | password: emilyspass</code>
+        </div>
+      </app-card>
+    </div>
+  </div>
+</div>
